@@ -1,0 +1,14 @@
+# Ignorar entornos virtuales
+streamlit_env/
+venv/
+
+# Ignorar cachés de Python
+__pycache__/
+*.pyc
+
+# Ignorar archivos de sistema
+.DS_Store
+
+# Ignorar archivos temporales
+*.log
+*.tmp

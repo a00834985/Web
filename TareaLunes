@@ -1,0 +1,73 @@
+import streamlit as st
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# --- Configuración inicial ---
+st.set_page_config(page_title="Dashboard de Vendedores", layout="wide")
+
+st.title("📊 Dashboard de Vendedores")
+
+# --- Cargar datos ---
+@st.cache_data
+def cargar_datos():
+    df = pd.read_excel("vendedores.xlsx")
+    return df
+
+df = cargar_datos()
+
+# --- Filtro por Región ---
+st.sidebar.header("Filtros")
+regiones = df["Region"].unique().tolist()
+region_seleccionada = st.sidebar.selectbox("Selecciona una Región", ["Todas"] + regiones)
+
+if region_seleccionada != "Todas":
+    df_filtrado = df[df["Region"] == region_seleccionada]
+else:
+    df_filtrado = df
+
+st.subheader(f"Datos de Vendedores - Región: {region_seleccionada}")
+st.dataframe(df_filtrado)
+
+# --- Gráficas ---
+st.subheader("📈 Gráficas de Ventas")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    fig1, ax1 = plt.subplots()
+    ax1.bar(df_filtrado["Vendedor"], df_filtrado["Unidades Vendidas"], color="skyblue")
+    plt.xticks(rotation=45, ha='right')
+    ax1.set_title("Unidades Vendidas")
+    st.pyplot(fig1)
+
+with col2:
+    fig2, ax2 = plt.subplots()
+    ax2.bar(df_filtrado["Vendedor"], df_filtrado["Ventas Totales"], color="lightgreen")
+    plt.xticks(rotation=45, ha='right')
+    ax2.set_title("Ventas Totales ($)")
+    st.pyplot(fig2)
+
+with col3:
+    fig3, ax3 = plt.subplots()
+    ax3.pie(df_filtrado["Ventas Totales"], labels=df_filtrado["Vendedor"], autopct="%1.1f%%", startangle=90)
+    ax3.set_title("Porcentaje de Ventas")
+    st.pyplot(fig3)
+
+# --- Información de un vendedor específico ---
+st.subheader("🔍 Buscar información de un Vendedor")
+
+vendedor_seleccionado = st.selectbox("Selecciona un vendedor", df["Vendedor"].unique())
+
+vendedor_info = df[df["Vendedor"] == vendedor_seleccionado].iloc[0]
+
+col1, col2 = st.columns(2)
+with col1:
+    st.write("**Región:**", vendedor_info["Region"])
+    st.write("**Unidades Vendidas:**", vendedor_info["Unidades Vendidas"])
+with col2:
+    st.write("**Ventas Totales ($):**", vendedor_info["Ventas Totales"])
+    if "Porcentaje" in df.columns:
+        st.write("**Porcentaje de Ventas:**", f"{vendedor_info['Porcentaje']}%")
+
+st.success(f"Mostrando datos del vendedor **{vendedor_seleccionado}**")
+
