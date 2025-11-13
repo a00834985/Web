@@ -2,9 +2,7 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# --------------------------
-# Cargar datos
-# --------------------------
+#Cargar datos
 @st.cache_data
 def cargar_datos():
     df = pd.read_excel("vendedores.xlsx")
@@ -18,9 +16,7 @@ st.title("📊 Dashboard de Vendedores")
 st.title("Dashboard de Vendedores")
 >>>>>>> c4b5bf7 (Clase Noviembre)
 
-# --------------------------
-# Filtro por Región
-# --------------------------
+#Filtrar por Region
 regiones = df["REGION"].unique().tolist()
 region_seleccionada = st.sidebar.selectbox("Selecciona una Región:", ["Todas"] + regiones)
 
@@ -32,9 +28,7 @@ else:
 st.subheader(f"Datos de Vendedores - Región: {region_seleccionada}")
 st.dataframe(df_filtrado)
 
-# --------------------------
-# Gráficas
-# --------------------------
+#Graficas
 st.subheader("Desempeño")
 
 col1, col2, col3 = st.columns(3)
@@ -60,9 +54,7 @@ with col3:
     plt.xticks(rotation=45, ha="right")
     st.pyplot(fig)
 
-# --------------------------
-# Detalle de un vendedor
-# --------------------------
+#Detalle de vendedor
 st.subheader("Consulta un Vendedor Específico")
 
 vendedores = df_filtrado["NOMBRE"].tolist()
