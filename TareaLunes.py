@@ -35,7 +35,7 @@ st.dataframe(df_filtrado)
 # --------------------------
 # Gráficas
 # --------------------------
-st.subheader("📈 Gráficas de Desempeño")
+st.subheader("Desempeño")
 
 col1, col2, col3 = st.columns(3)
 
@@ -63,14 +63,12 @@ with col3:
 # --------------------------
 # Detalle de un vendedor
 # --------------------------
-st.subheader("🔍 Consulta un Vendedor Específico")
+st.subheader("Consulta un Vendedor Específico")
 
 vendedores = df_filtrado["NOMBRE"].tolist()
 vendedor_sel = st.selectbox("Selecciona un vendedor:", vendedores)
 
 vendedor_info = df_filtrado[df_filtrado["NOMBRE"] == vendedor_sel]
 
-st.write("### Información del Vendedor")
+st.write("Información del Vendedor")
 st.write(vendedor_info)
-
-st.success("✅ Dashboard listo y funcionando correctamente")
