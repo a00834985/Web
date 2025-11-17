@@ -10,11 +10,7 @@ def cargar_datos():
 
 df = cargar_datos()
 
-<<<<<<< HEAD
-st.title("📊 Dashboard de Vendedores")
-=======
 st.title("Dashboard de Vendedores")
->>>>>>> c4b5bf7 (Clase Noviembre)
 
 #Filtrar por Region
 regiones = df["REGION"].unique().tolist()
